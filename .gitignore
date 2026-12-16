@@ -1,0 +1,10 @@
+.vs/
+.venv/
+bin/
+obj/
+*.user
+*.suo
+.env
+appsettings.Development.json
+*.db
+*.sqlite

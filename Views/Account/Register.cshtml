@@ -1,0 +1,51 @@
+﻿@model HelmuthsCerealApp.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="readable-panel readable-panel--compact">
+    <h1>Register</h1>
+
+    <form asp-controller="Account" asp-action="Register" method="post" class="left-aligned-narrow-fields">
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Username" class="form-label">
+                <span class="label-emphasis">User name</span>
+            </label>
+            <input asp-for="Username" class="form-control" autocomplete="username" />
+            <span asp-validation-for="Username" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">
+                <span class="label-emphasis"> Electronic mail address </span>
+            </label>
+            <input asp-for="Email" class="form-control" autocomplete="email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label">
+                <span class="label-emphasis"> Password </span>
+            </label>
+            <input asp-for="Password" class="form-control" autocomplete="new-password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ConfirmPassword" class="form-label">
+                <span class="label-emphasis"> Confirm password </span>
+            </label>
+            <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex justify-content-center gap-2">
+            <button type="submit" class="btn btn-primary">Create account</button>
+            <a asp-controller="Account" asp-action="Login" class="btn btn-secondary">Log in</a>
+        </div>
+        
+    </form>
+</div>

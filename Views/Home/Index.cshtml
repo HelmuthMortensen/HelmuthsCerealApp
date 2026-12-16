@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="readable-panel">
+    <div class="home-hero">
+        <div class="row align-items-center g-4">
+            <div class="col-12 col-md-4 order-2 order-md-1">
+                <div class="d-flex flex-nowrap justify-content-center justify-content-md-end gap-2">
+                    <a asp-controller="Cereals" asp-action="Create" class="btn btn-primary">
+                        Add Row
+                    </a>
+                    <a asp-controller="Cereals" asp-action="Index" class="btn btn-primary">
+                        View Cereal Data
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4 order-1 order-md-2 text-center">
+                <img src="~/images/cereal_02_c.png"
+                     asp-append-version="true"
+                     alt="Cereal logo"
+                     class="home-logo" />
+            </div>
+
+            <div class="col-12 col-md-4 order-3 text-center text-md-start">
+                <a asp-controller="CerealImport" asp-action="Index"
+                   class="btn btn-outline-primary">
+                    Import Cereal Data (CSV)
+                </a>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <p>Would you like to learn about <a href="https://en.wikipedia.org/wiki/Cereal">Cereal</a>? Then you have come to the right place.</p>
+            <p>Look around, find a decently-sized seat and let's get cerealised!</p>
+        </div>
+    </div>
+
+</div>

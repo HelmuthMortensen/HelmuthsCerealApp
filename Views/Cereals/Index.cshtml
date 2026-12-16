@@ -1,0 +1,302 @@
+﻿@model CerealListViewModel
+
+@{
+    ViewData["Title"] = "Cereals";
+}
+
+
+<div class="readable-panel">
+    <h1>Cereals</h1>
+
+    <form asp-action="Index" method="get" class="row g-3 mb-4">
+        <div class="col-md-3">
+            <label asp-for="Name" class="form-label">Name contains</label>
+            <input asp-for="Name" class="form-control" />
+        </div>
+
+        <div class="col-md-2">
+            <label asp-for="Mfr" class="form-label">Manufacturer code</label>
+            <input asp-for="Mfr" class="form-control" />
+        </div>
+
+        <div class="col-md-2">
+            <label asp-for="Type" class="form-label">Type</label>
+            <input asp-for="Type" class="form-control" placeholder="C(old) or H(ot)" />
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="Calories" class="form-label">Calories</label>
+            <div class="input-group">
+                <input asp-for="Calories" type="number" class="form-control" />
+                <input asp-for="CaloriesOperator" type="hidden" />
+                <button type="button"
+                        class="btn btn-outline-secondary operator-toggle"
+                        data-operator-for="CaloriesOperator"
+                        aria-label="Change calories comparison operator">
+                    @Model.CaloriesOperator
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="Protein" class="form-label">Protein</label>
+            <div class="input-group">
+                <input asp-for="Protein" type="number" class="form-control" />
+                <input asp-for="ProteinOperator" type="hidden" />
+                <button type="button"
+                        class="btn btn-outline-secondary operator-toggle"
+                        data-operator-for="ProteinOperator"
+                        aria-label="Change protein comparison operator">
+                    @Model.ProteinOperator
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="Fat" class="form-label">Fat</label>
+            <div class="input-group">
+                <input asp-for="Fat" type="number" class="form-control" />
+                <input asp-for="FatOperator" type="hidden" />
+                <button type="button"
+                        class="btn btn-outline-secondary operator-toggle"
+                        data-operator-for="FatOperator"
+                        aria-label="Change fat comparison operator">
+                    @Model.FatOperator
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="Sodium" class="form-label">Sodium</label>
+            <div class="input-group">
+                <input asp-for="Sodium" type="number" class="form-control" />
+                <input asp-for="SodiumOperator" type="hidden" />
+                <button type="button"
+                        class="btn btn-outline-secondary operator-toggle"
+                        data-operator-for="SodiumOperator"
+                        aria-label="Change sodium comparison operator">
+                    @Model.SodiumOperator
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="Fiber" class="form-label">Fiber</label>
+            <div class="input-group">
+                <input asp-for="Fiber" type="number" class="form-control" />
+                <input asp-for="FiberOperator" type="hidden" />
+                <button type="button"
+                        class="btn btn-outline-secondary operator-toggle"
+                        data-operator-for="FiberOperator"
+                        aria-label="Change fiber comparison operator">
+                    @Model.FiberOperator
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="Carbo" class="form-label">Carbo</label>
+            <div class="input-group">
+                <input asp-for="Carbo" type="number" class="form-control" />
+                <input asp-for="CarboOperator" type="hidden" />
+                <button type="button"
+                        class="btn btn-outline-secondary operator-toggle"
+                        data-operator-for="CarboOperator"
+                        aria-label="Change carbo comparison operator">
+                    @Model.CarboOperator
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="Sugars" class="form-label">Sugars</label>
+            <div class="input-group">
+                <input asp-for="Sugars" type="number" class="form-control" />
+                <input asp-for="SugarsOperator" type="hidden" />
+                <button type="button"
+                        class="btn btn-outline-secondary operator-toggle"
+                        data-operator-for="SugarsOperator"
+                        aria-label="Change sugars comparison operator">
+                    @Model.SugarsOperator
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="Potass" class="form-label">Potass</label>
+            <div class="input-group">
+                <input asp-for="Potass" type="number" class="form-control" />
+                <input asp-for="PotassOperator" type="hidden" />
+                <button type="button"
+                        class="btn btn-outline-secondary operator-toggle"
+                        data-operator-for="PotassOperator"
+                        aria-label="Change potass comparison operator">
+                    @Model.PotassOperator
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="Vitamins" class="form-label">Vitamins</label>
+            <div class="input-group">
+                <input asp-for="Vitamins" type="number" class="form-control" />
+                <input asp-for="VitaminsOperator" type="hidden" />
+                <button type="button"
+                        class="btn btn-outline-secondary operator-toggle"
+                        data-operator-for="VitaminsOperator"
+                        aria-label="Change vitamins comparison operator">
+                    @Model.VitaminsOperator
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="Shelf" class="form-label">Shelf</label>
+            <div class="input-group">
+                <input asp-for="Shelf" type="number" class="form-control" />
+                <input asp-for="ShelfOperator" type="hidden" />
+                <button type="button"
+                        class="btn btn-outline-secondary operator-toggle"
+                        data-operator-for="ShelfOperator"
+                        aria-label="Change shelf comparison operator">
+                    @Model.ShelfOperator
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="Weight" class="form-label">Weight</label>
+            <div class="input-group">
+                <input asp-for="Weight" type="number" class="form-control" />
+                <input asp-for="WeightOperator" type="hidden" />
+                <button type="button"
+                        class="btn btn-outline-secondary operator-toggle"
+                        data-operator-for="WeightOperator"
+                        aria-label="Change weight comparison operator">
+                    @Model.WeightOperator
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="Cups" class="form-label">Cups</label>
+            <div class="input-group">
+                <input asp-for="Cups" type="number" class="form-control" />
+                <input asp-for="CupsOperator" type="hidden" />
+                <button type="button"
+                        class="btn btn-outline-secondary operator-toggle"
+                        data-operator-for="CupsOperator"
+                        aria-label="Change cups comparison operator">
+                    @Model.CupsOperator
+                </button>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="Rating" class="form-label">Rating</label>
+            <div class="input-group">
+                <input asp-for="Rating" type="number" class="form-control" />
+                <input asp-for="RatingOperator" type="hidden" />
+                <button type="button"
+                        class="btn btn-outline-secondary operator-toggle"
+                        data-operator-for="RatingOperator"
+                        aria-label="Change rating comparison operator">
+                    @Model.RatingOperator
+                </button>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Filter</button>
+            <a asp-action="Index" class="btn btn-secondary">Clear</a>
+        </div>
+    </form>
+    <script>
+            document.querySelectorAll(".operator-toggle").forEach(button => {
+                button.addEventListener("click", () => {
+                    const input = document.getElementById(button.dataset.operatorFor);
+                    const operators = ["=", "<", ">"];
+                    const currentIndex = operators.indexOf(input.value);
+                    input.value = operators[(currentIndex + 1) % operators.length];
+                    button.textContent = input.value;
+                });
+            });
+    </script>
+</div>
+
+
+<p>@Model.Cereals.Count matching cereals</p>
+
+
+<div class="table-responsive cereal-table-frame">
+    <table class="table table-striped table-sm table hover cereal-data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Mfr</th>
+                <th>Type</th>
+                <th>Calories</th>
+                <th>Protein</th>
+                <th>Fat</th>
+                <th>Sodium</th>
+                <th>Fiber</th>
+                <th>Carbo</th>
+                <th>Sugars</th>
+                <th>Potass</th>
+                <th>Vitamins</th>
+                <th>Shelf</th>
+                <th>Weight</th>
+                <th>Cups</th>
+                <th scope="col">Rating</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var cereal in Model.Cereals)
+            {
+                var imageBase = Url.Content($"~/images/cereals/{cereal.Name}");
+                <tr class="cereal-data-row" data-image-base="@imageBase">
+                    <td>@cereal.Id</td>
+                    <td>@cereal.Name</td>
+                    <td>@(cereal.Mfr ?? "—")</td>
+                    <td>@(cereal.Type ?? "—")</td>
+                    <td>@(cereal.Calories?.ToString() ?? "—")</td>
+                    <td>@(cereal.Protein?.ToString() ?? "—")</td>
+                    <td>@(cereal.Fat?.ToString() ?? "—")</td>
+                    <td>@(cereal.Sodium?.ToString() ?? "—")</td>
+                    <td>@(cereal.Fiber?.ToString() ?? "—")</td>
+                    <td>@(cereal.Carbo?.ToString() ?? "—")</td>
+                    <td>@(cereal.Sugars?.ToString() ?? "—")</td>
+                    <td>@(cereal.Potass?.ToString() ?? "—")</td>
+                    <td>@(cereal.Vitamins?.ToString() ?? "—")</td>
+                    <td>@(cereal.Shelf?.ToString() ?? "—")</td>
+                    <td>@(cereal.Weight?.ToString() ?? "—")</td>
+                    <td>@(cereal.Cups?.ToString() ?? "—")</td>
+                    <td>@(cereal.Rating?.ToString() ?? "—")</td>
+                    <td class="cereal-row-actions">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <form asp-action="Delete"
+                                  method="post"
+                                  class="cereal-delete-form"
+                                  onsubmit="return confirm('Delete this cereal row?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@cereal.Id" />
+                                <button type="submit"
+                                        class="cereal-delete-button"
+                                        aria-label="Delete cereal row @cereal.Id">
+                                    &times;
+                                </button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div id="cereal-image-preview" class="cereal-image-preview" hidden aria-hidden="true">
+        <img alt="" />
+    </div>
+</div>

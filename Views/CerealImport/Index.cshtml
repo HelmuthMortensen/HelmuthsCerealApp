@@ -1,0 +1,73 @@
+﻿@{
+    ViewData["Title"] = "Import cereal data";
+}
+<div class="readable-panel-whiter">
+    <h1>Import Cereal data (if you have it)</h1>
+    <p>
+        Select a semicolon-delimited(;) <strong>.csv-file</strong>, with the expected Cereal columns. The columns are as follows: <br>
+        <strong>Name</strong>: Name of cereal<br>
+        <strong>mfr</strong>: One-letter abbreviation for the Manufacturer of Cereal:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp; <em><b>A</b>merican Home Food Products</em><br>
+        &nbsp;&nbsp;&nbsp;&nbsp; <em><b>G</b>eneral Mills</em><br>
+        &nbsp;&nbsp;&nbsp;&nbsp; <em><b>K</b>elloggs</em><br>
+        &nbsp;&nbsp;&nbsp;&nbsp; <em><b>N</b>abisco</em><br>
+        &nbsp;&nbsp;&nbsp;&nbsp; <em><b>P</b>ost</em><br>
+        &nbsp;&nbsp;&nbsp;&nbsp; <em><b>Q</b>uaker Oats</em><br>
+        &nbsp;&nbsp;&nbsp;&nbsp; <em><b>R</b>alston Purina</em><br>
+        <br />
+        <strong>Type</strong>: Hot/Cold (H/C)<br>
+        <strong>Calories</strong>: Calories per serving<br>
+        <strong>Protein</strong>: Grams of protein<br>
+        <strong>Fat</strong>: Grams of fat<br>
+        <strong>Sodium</strong>: Milligrams of sodium<br>
+        <strong>Fiber</strong>: Grams of dietary fiber<br>
+        <strong>Carbo</strong>: Grams of complex carbohydrates<br>
+        <strong>Sugars</strong>: Grams of sugars<br>
+        <strong>Potass</strong>: Milligrams of potassium<br>
+        <strong>Vitamins</strong>: Vitamins and minerals, indicating the typical percentage of FDA recommended. <em>0, 25, or 100</em> <br>
+        <strong>Shelf</strong>: Display shelf (<em>1, 2, or 3</em>, counting from the floor)<br>
+        <strong>Weight</strong>: Weight in ounces of one serving<br>
+        <strong>Cups</strong>: Number of cups in one serving<br>
+        <strong>Rating</strong>: A rating of the cereals<br>
+    </p>
+
+    @if (TempData["ImportMessage"] is string message)
+    {
+        <p class="text-success">@message</p>
+    }
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <form asp-controller="CerealImport"
+          asp-action="Upload"
+          method="post"
+          enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+
+        <label for="file">CSV file</label>
+        <input id="file"
+               name="file"
+               type="file"
+               accept=".csv,text/csv"
+               required />
+
+        <button type="submit">Import CSV</button>
+    </form>
+    @if (TempData["DeleteMessage"] is string deleteMessage)
+    {
+        <p class="text-success">@deleteMessage</p>
+    }
+
+    <hr />
+
+    <section class="mt-4">
+        <h2>Remove All Data</h2>
+        <p>This removes every Cereal row from the database.</p>
+        <a asp-controller="CerealImport"
+           asp-action="ConfirmDelete"
+           class="btn btn-outline-danger">
+            Delete all Cereal data
+        </a>
+    </section>
+
+</div>

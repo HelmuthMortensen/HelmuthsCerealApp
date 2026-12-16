@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/HelmuthsCerealApp.styles.css" asp-append-version="true" />
+</head>
+
+
+<body>
+    <audio id="backgroundAudio" loop>
+        <source src="~/audio/cereal_jingle_01.m4a" type="audio/mp4" />
+    </audio>
+
+    <dialog id="audioPrompt" aria-labelledby="audioPromptTitle">
+        <h2 id="audioPromptTitle">Enable background audio?</h2>
+        <p>Allow the site to play its background music.</p>
+        <button id="enableAudio" type="button" class="btn btn-primary">
+            Enable audio
+        </button>
+        <button id="dismissAudio" type="button" class="btn btn-secondary">
+            Not now
+        </button>
+        <p id="audioError" role="status" hidden>
+            Audio could not be played. Check that the audio file is available.
+        </p>
+    </dialog>
+    <img class="floating-bubble"
+         src="~/images/bubble_test.png"
+         alt=""
+         aria-hidden="true"
+         draggable="false" />
+    <header class="site-header">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-transparent mb-3">
+            <div class="container-fluid">
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Front Page</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Cereals" asp-action="Index">Cereal Data</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Cereals" asp-action="Create">Create/Update Cereal</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="CerealImport" asp-action="Index">Import/Delete Data</a>
+                        </li>
+                     </ul>
+                     <ul class = "navbar-nav ms-auto">
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <form asp-controller="Account" asp-action="Logout" method="post">
+                                    <button type="submit" class="nav-link btn btn-link">Log out</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Login">Log in</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Register">Register</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - HelmuthsCerealApp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Cereal Policy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

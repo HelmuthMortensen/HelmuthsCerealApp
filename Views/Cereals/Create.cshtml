@@ -1,0 +1,158 @@
+﻿@model HelmuthsCerealApp.Models.CerealCreateViewModel
+
+@{
+    ViewData["Title"] = "Add cereal";
+}
+
+<div class="readable-panel--compact readable-panel">
+    <h1>Add new cereal</h1>
+
+    @if (ViewBag.ShowNoImage == true)
+    {
+        <div class="alert alert-danger">
+            <img src="~/images/no.jpg"
+                 asp-append-version="true"
+                 alt="Invalid cereal entry"
+                 class="invalid-cereal-image" />
+            <p>The cereal entry has invalid values. Correct the fields and try again.</p>
+        </div>
+    }
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label asp-for="Id" class="form-label">ID</label>
+            <input asp-for="Id"
+                   type="number"
+                   min="1"
+                   placeholder="@ViewBag.NextId"
+                   class="form-control" />
+            <span asp-validation-for="Id" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Name</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Mfr" class="form-label">Manufacturer</label>
+            <select asp-for="Mfr" class="form-select">
+                <option value="">Choose manufacturer</option>
+                <option value="A">American Home Food Products</option>
+                <option value="G">General Mills</option>
+                <option value="K">Kelloggs</option>
+                <option value="N">Nabisco</option>
+                <option value="P">Post</option>
+                <option value="Q">Quaker Oats</option>
+                <option value="R">Ralston Purina</option>
+            </select>
+            <span asp-validation-for="Mfr" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Type" class="form-label">Type</label>
+            <select asp-for="Type" class="form-select">
+                <option value="">Choose type</option>
+                <option value="C">Cold</option>
+                <option value="H">Hot</option>
+            </select>
+            <span asp-validation-for="Type" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Calories" class="form-label">Calories per serving</label>
+            <input asp-for="Calories" type="number" step="1" class="form-control" />
+            <span asp-validation-for="Calories" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Protein" class="form-label">Protein (g)</label>
+            <input asp-for="Protein" type="number" step="1" class="form-control" />
+            <span asp-validation-for="Protein" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Fat" class="form-label">Fat (g)</label>
+            <input asp-for="Fat" type="number" step="1" class="form-control" />
+            <span asp-validation-for="Fat" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Sodium" class="form-label">Sodium (mg)</label>
+            <input asp-for="Sodium" type="number" step="1" class="form-control" />
+            <span asp-validation-for="Sodium" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Fiber" class="form-label">Dietary fiber (g)</label>
+            <input asp-for="Fiber" type="number" step="any" class="form-control" />
+            <span asp-validation-for="Fiber" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Carbo" class="form-label">Carbohydrates (g)</label>
+            <input asp-for="Carbo" type="number" step="any" class="form-control" />
+            <span asp-validation-for="Carbo" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Sugars" class="form-label">Sugars (g)</label>
+            <input asp-for="Sugars" type="number" step="1" class="form-control" />
+            <span asp-validation-for="Sugars" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Potass" class="form-label">Potassium (mg)</label>
+            <input asp-for="Potass" type="number" step="1" class="form-control" />
+            <span asp-validation-for="Potass" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Vitamins" class="form-label">Vitamins and minerals (%)</label>
+            <input asp-for="Vitamins" type="number" step="1" class="form-control" />
+            <span asp-validation-for="Vitamins" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Shelf" class="form-label">Display shelf (1–3)</label>
+            <select asp-for="Shelf" class="form-select">
+                <option value="">Choose shelf</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+            </select>
+            <span asp-validation-for="Shelf" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Weight" class="form-label">Serving weight (oz)</label>
+            <input asp-for="Weight" type="number" step="any" class="form-control" />
+            <span asp-validation-for="Weight" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Cups" class="form-label">Cups per serving</label>
+            <input asp-for="Cups" type="number" step="any" class="form-control" />
+            <span asp-validation-for="Cups" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Rating" class="form-label">Rating</label>
+            <input asp-for="Rating" type="number" step="any" class="form-control" />
+            <span asp-validation-for="Rating" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">ADD</button>
+    </form>
+
+    @if (TempData["Message"] is string message)
+    {
+        <p class="text-success mt-3">@message</p>
+    }
+
+</div>
