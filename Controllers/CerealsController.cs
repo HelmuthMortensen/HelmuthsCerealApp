@@ -94,12 +94,8 @@ public sealed class CerealsController : Controller
     private static string NormalizeOperator(string? comparison) =>
         comparison is ">" or "<" or "=" ? comparison : "=";
 
-    private static IQueryable<Cereal> ApplyNumericFilter<T>(
-        IQueryable<Cereal> query,
-        Expression<Func<Cereal, T?>> selector,
-        T? value,
-        string comparison)
-        where T : struct
+    private static IQueryable<Cereal> ApplyNumericFilter<T>(IQueryable<Cereal> query,Expression<Func<Cereal, T?>> selector,
+        T? value, string comparison) where T : struct
     {
         if (value is not T actualValue)
             return query;

@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../HelmuthsCerealApp.Tests/HelmuthsCerealApp.Tests.csproj" Id="979b8eb5-d0cb-42a2-afa8-06a081b0024c" />
   <Project Path="HelmuthsCerealApp.csproj" />
 </Solution>
